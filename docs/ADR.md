@@ -1,8 +1,8 @@
 # ADR — Catatan Keputusan Arsitektur
 
-Ringkasan keputusan arsitektur yang sedang berlaku, disusun dari [`PRD.md`](./PRD.md) (v2.0) dan dari graph kode (`codebase-memory-mcp`, proyek `D-garapan-app_template-git-dashboard-ai-boilerplate-ssr`). Dokumen ini **bukan** sumber kebenaran: kalau isinya berbeda dengan PRD, **PRD yang menang**, dan dokumen ini yang diperbaiki. Salinan yang sama disimpan sebagai ADR di graph supaya bisa dibaca agent di sesi berikutnya. Ubah keduanya bersamaan.
+Ringkasan keputusan arsitektur yang sedang berlaku, disusun dari [`PRD.md`](./PRD.md) (v2.0) dan diperiksa terhadap kode. Dokumen ini **bukan** sumber kebenaran: kalau isinya berbeda dengan PRD, **PRD yang menang**, dan dokumen ini yang diperbaiki. Salinan yang sama disimpan sebagai ADR di graph `codebase-memory-mcp` supaya bisa dibaca agent di sesi berikutnya. Ubah keduanya bersamaan.
 
-Tanggal penyusunan: 2026-09-26.
+Tanggal penyusunan: 2026-09-26. Disusun ulang: 2026-12-02 (status SQLite dan tier dialect ditulis lengkap; daftar paket dan modul disamakan dengan repositori).
 
 ## PURPOSE
 
@@ -17,7 +17,8 @@ Boilerplate **dashboard admin ber-AI** yang dipakai sebagai template proyek baru
 | Web | SvelteKit SSR + shadcn-svelte + Tailwind (`apps/web`) |
 | Klien API | Eden Treaty (typed) |
 | ORM | Drizzle, skema di-generate dari deskriptor netral dialect |
-| DB | MySQL 8 (baku) · MariaDB 11 · PostgreSQL 16 — tier-1 di CI; SQLite best-effort |
+| DB tier 1 | MySQL 8 (baku) · MariaDB 11 · PostgreSQL 16 — ketiganya di matriks CI |
+| DB tier 2 | SQLite 3.42+ lewat `bun:sqlite` — best-effort, satu instance (lihat DATA → Tier dialect) |
 | State bersama | Database (baku); Redis/Valkey opsional |
 | Deploy | Docker Compose + Caddy, satu VPS (2 vCPU / 4 GB) |
 | Lisensi | MIT (PRD §11.1, 2026-09-10) |
@@ -30,8 +31,8 @@ Struktur repositori:
 
 - `apps/api` — proses Elysia berdiri sendiri: `app.ts`, `serve.ts`, `cli.ts`, `domains/` (auth, groups, mcp, …), `plugins/`, `webhooks.ts`, `queue.ts`, `retention.ts`, `generated/` (registry hasil sync).
 - `apps/web` — SvelteKit. `src/lib/server/session.ts` adalah hub panggilan API (`apiFor`, `checkCsrf`, `unwrap`, `actionFailure` termasuk node dengan fan-in tertinggi di graph); `menu.ts`, `theme.ts`, `sidebar.ts`, `origin.ts`, `locale.ts`.
-- `packages/` — `db` (koneksi tunggal, deskriptor, codegen, `id.ts` UUIDv7, `tenant.ts` dengan `unsafeAcrossTenants`), `auth` (sesi, token, RBAC, TOTP, OAuth, rate limit), `contracts`, `config`, `settings` (konfigurasi runtime + cache + registry route/tema), `module-kit` (kontrak, manifest, sync, events, jobs, tools, catalog), `runtime` (event bus, scheduler), `i18n`, `mail` (termasuk pelacakan engagement), `storage`, `logger`, `metrics`, `ui-theme`.
-- `modules/` — `AI`, `Example`, `Dummy`; didaftarkan di `modules.json`.
+- `packages/` — `db` (koneksi tunggal, deskriptor, codegen, `id.ts` UUIDv7, `tenant.ts` dengan `unsafeAcrossTenants`), `auth` (sesi, token, RBAC, TOTP, OAuth, rate limit), `contracts`, `config`, `settings` (konfigurasi runtime + cache + registry route/tema), `module-kit` (kontrak, manifest, sync, events, jobs, tools, catalog), `runtime` (event bus, scheduler), `i18n`, `mail` (termasuk pelacakan engagement), `storage`, `export`, `logger`, `metrics`, `ui-theme`.
+- `modules/` — `AI`, `Example`, `Pages`, `Dummy`; didaftarkan di `modules.json`.
 - `scripts/` — `modules:sync`, `modgen`, dan lainnya. `.bun-create/module` — starter repo modul standalone.
 
 Lapisan menurut graph: `db`, `contracts`, `auth`, `config`, `i18n` adalah core (fan-in tinggi, fan-out nol); `api` dan `web` adalah lapisan internal; `AI`, `Example`, `module-kit` hanya punya panggilan keluar (entry). Batas terpadat: `AI → web`, `web → i18n`, `Example → web`, `api → db`.
@@ -54,14 +55,38 @@ Lapisan menurut graph: `db`, `contracts`, `auth`, `config`, `i18n` adalah core (
 ## DATA
 
 - **Isolasi tenant per kolom `client_id`** dalam satu database (Keputusan N). Filter disuntikkan repository; query lintas tenant wajib lewat `unsafeAcrossTenants()`.
-- **Skema netral dialect** — deskriptor → `bun db:codegen` → skema per dialect. SQL mentah dilarang di kode domain.
+- **Skema netral dialect** — deskriptor → `bun db:codegen` → `schema.mysql.ts`, `schema.pg.ts`, `schema.sqlite.ts`. SQL mentah dilarang di kode domain.
 - **PK UUIDv7** dari satu fungsi di `packages/db` (Keputusan O).
 - Portabilitas: timestamp UTC, enum sebagai `varchar`, JSON tidak di-query atau diindeks, uang `decimal(18,4)`, charset/collation eksplisit. Hapus lunak lewat `status_id` + `deleted_at`.
-- Migrasi ter-versi (`bun db:migrate`) adalah satu-satunya jalur produksi; `db:push` khusus dev.
+- Migrasi ter-versi (`bun db:migrate`) adalah satu-satunya jalur produksi; `db:push` khusus dev. Tiga folder migrasi: `migrations/mysql` (dipakai juga MariaDB), `migrations/pg`, `migrations/sqlite`.
+
+### Tier dialect (PRD §4.3, §11.1)
+
+Tier ditentukan cakupan uji, bukan preferensi. Dialect dipilih lewat `DB_DIALECT` + `DATABASE_URL`.
+
+| Tier | Dialect | Jaminan |
+|---|---|---|
+| 1 — baku | MySQL 8+ | Dialect `compose.prod.yml`; seluruh suite di CI |
+| 1 — diuji | MariaDB 11+ | Job CI sendiri; tidak diasumsikan ikut lolos bersama MySQL |
+| 1 — diuji | PostgreSQL 16+ | Seluruh suite di CI, sejajar MySQL |
+| 2 — best-effort | SQLite 3.42+ | Jalan dan lengkap, tetapi di luar matriks CI dan hanya untuk satu instance |
+| 3 — terbuka | Dialect Drizzle lain | Tanpa jaminan; menambahnya berarti menambah generator di `packages/db` |
+
+**SQLite: dialect tier 2 yang berfungsi** (2026-09-23, commit `b09ef28`).
+
+- **Yang ada:** generator skema, driver `bun:sqlite` (`packages/db/src/dialect/sqlite-client.ts`), folder migrasi sendiri, dan target `sqlite` di `bun db:matrix` lokal (tanpa container). Skema hasil generate memuat tabel yang sama dengan MySQL dan PostgreSQL.
+- **Pemetaan tipe:** PK `text(36)`; timestamp `integer` epoch milidetik dengan default `unixepoch('subsec')` (alasan batas 3.42+); JSON `text`; uang `text`, bukan `NUMERIC` yang affinity-nya mengubah desimal jadi float; boolean `integer`.
+- **Koneksi:** `PRAGMA foreign_keys = ON` (tanpanya setiap `onDelete` di deskriptor diabaikan diam-diam) dan `journal_mode = WAL`. `DATABASE_URL` wajib berskema, mis. `file:./data/app.db`; path relatif diselesaikan terhadap akar proyek, dan penguraiannya tidak memakai `new URL()`.
+- **Yang tidak setara:**
+  - **Satu penulis.** Bukan untuk multi-instance (`--scale api=N`).
+  - **Tanpa backup terjadwal.** `deploy/backup.sh` memakai `mysqldump`/`pg_dump`, bukan snapshot berkas.
+  - **Tanpa transaksi di `inTenantTransaction()`.** `bun:sqlite` tidak bisa menahan transaksi melewati `await`, jadi pernyataan dijalankan berurutan; tulis yang gagal di tengah tidak dibatalkan (`packages/db/src/transaction.ts`).
+  - **Di luar CI.** Matriks `db-matrix` di `.github/workflows/ci.yml` hanya MySQL, MariaDB, dan PostgreSQL, dan suite integrasi CI berjalan dengan `DB_DIALECT=mysql`. Klaim PRD bahwa suite integrasi lolos di SQLite berasal dari jalan lokal, tidak dijaga setiap push.
+- **Untuk apa:** demo dan pengembangan, **bukan produksi** (ditegaskan pemilik 2026-12-02). Urutan dialect yang dipakai: MySQL/MariaDB, lalu PostgreSQL, lalu SQLite. Yang ditolak: menaikkannya ke tier 1 tanpa job CI sendiri, dan memakainya di balik `--scale`.
 
 ## DEPLOYMENT
 
-Self-hosted, lokal atau VPS. Caddy baku, Nginx sebagai alternatif (Keputusan D); satu domain, satu origin (Keputusan E); proses stateless (Keputusan F); Redis opsional, database sebagai backing store baku (Keputusan M). Job terjadwal mengambil lock lewat database supaya `--scale api=3` tidak menjalankannya berkali-kali. Detail di [`DEPLOY.md`](./DEPLOY.md).
+Self-hosted, lokal atau VPS. Caddy baku, Nginx sebagai alternatif (Keputusan D); satu domain, satu origin (Keputusan E); proses stateless (Keputusan F); Redis opsional, database sebagai backing store baku (Keputusan M). Job terjadwal mengambil lock lewat database supaya `--scale api=3` tidak menjalankannya berkali-kali. Penskalaan mendatar mensyaratkan dialect tier 1; SQLite hanya satu instance. Detail di [`DEPLOY.md`](./DEPLOY.md).
 
 ## CONSTRAINTS
 
