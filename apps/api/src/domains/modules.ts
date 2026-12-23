@@ -227,7 +227,7 @@ export const moduleDomain = new Elysia({ name: 'module', prefix: '/module', tags
         set.status = 403;
         return fail(
           'forbidden',
-          'Hanya superadmin yang boleh mengubah state modul global',
+          'Hanya superadmin yang boleh mengubah status modul global',
           requestId,
         );
       }
@@ -236,7 +236,7 @@ export const moduleDomain = new Elysia({ name: 'module', prefix: '/module', tags
           set.status = 422;
           return fail(
             'validation_failed',
-            'Scope global tidak punya override untuk dihapus',
+            'Lingkup global tidak punya penimpaan untuk dihapus',
             requestId,
           );
         }

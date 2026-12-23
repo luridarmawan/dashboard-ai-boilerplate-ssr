@@ -189,7 +189,7 @@ export default defineConfig('${name}', [
               [`${ns}.public.title`]: name,
               [`${ns}.public.lead`]:
                 loc === 'id'
-                  ? `Halaman publik modul ${name}, ter-SSR dengan layout publik tema aktif.`
+                  ? `Halaman publik modul ${name}, dirender di server (SSR) dengan layout publik tema aktif.`
                   : `Public page of the ${name} module, server-rendered in the active theme's public layout.`,
             }
           : {}),

@@ -9,7 +9,7 @@ export default defineConfig('AI', [
     section: 'ai',
     title: { id: 'AI', en: 'AI' },
     note: {
-      id: 'Penyedia kompatibel-OpenAI. Kunci tidak pernah dikirim ke browser.',
+      id: 'Penyedia yang kompatibel dengan OpenAI. Kunci tidak pernah dikirim ke browser.',
       en: 'OpenAI-compatible provider. The key never reaches the browser.',
     },
     order: 30,
@@ -39,7 +39,7 @@ export default defineConfig('AI', [
       {
         key: 'ai.baseurl',
         type: 'string',
-        title: { id: 'Base URL provider', en: 'Provider base URL' },
+        title: { id: 'Base URL penyedia', en: 'Provider base URL' },
         note: {
           id: 'mis. https://api.openai.com/v1 atau proxy kompatibel. Kosong = AI_API_BASE_URL dari .env, lalu https://api.openai.com/v1',
           en: 'e.g. https://api.openai.com/v1 or a compatible proxy. Empty = AI_API_BASE_URL from .env, then https://api.openai.com/v1',
@@ -73,9 +73,9 @@ export default defineConfig('AI', [
       {
         key: 'ai.preferred_endpoint',
         type: 'select',
-        title: { id: 'Endpoint provider', en: 'Provider endpoint' },
+        title: { id: 'Endpoint penyedia', en: 'Provider endpoint' },
         note: {
-          id: 'Otomatis: coba /responses lebih dulu, turun ke /chat/completions bila provider menjawab 404/405 (hasilnya diingat sebentar, jadi tidak diulang tiap chat). Pilih manual bila Anda sudah tahu kemampuan provider. Berlaku untuk penyedia dari bagian ini; profil di Penyedia AI memakai hasil Uji koneksi masing-masing.',
+          id: 'Otomatis: coba /responses lebih dulu, turun ke /chat/completions bila penyedia menjawab 404/405 (hasilnya diingat sebentar, jadi tidak diulang tiap chat). Pilih manual bila Anda sudah tahu kemampuan penyedia. Berlaku untuk penyedia dari bagian ini; profil di Penyedia AI memakai hasil Uji koneksi masing-masing.',
           en: 'Automatic: try /responses first and fall back to /chat/completions when the provider answers 404/405 (the answer is remembered briefly, so it is not retried on every chat). Pin it when you already know what the provider supports. Applies to the provider configured here; profiles under AI providers use their own connection test.',
         },
         default: 'auto',
@@ -112,7 +112,7 @@ export default defineConfig('AI', [
         type: 'text',
         title: { id: 'System prompt', en: 'System prompt' },
         note: {
-          id: 'Disuntikkan bila request belum punya pesan system.',
+          id: 'Disisipkan bila permintaan belum punya pesan system.',
           en: 'Injected when the request has no system message.',
         },
         default: 'Anda adalah asisten yang membantu, ringkas, dan menjawab dalam bahasa pengguna.',
@@ -165,7 +165,7 @@ export default defineConfig('AI', [
           en: 'Let the assistant call module tools',
         },
         note: {
-          id: 'Tool dari api/tools.ts modul (titik perluasan 8) ditawarkan ke model; tetap tunduk izin user dan tenant. Hanya berlaku bila penyedianya mendukung tools — halaman Penyedia AI menandainya per penyedia setelah Uji koneksi.',
+          id: 'Tool dari api/tools.ts modul (titik perluasan 8) ditawarkan ke model; tetap tunduk pada izin pengguna dan tenant. Hanya berlaku bila penyedianya mendukung tools — halaman Penyedia AI menandainya per penyedia setelah Uji koneksi.',
           en: 'Tools from module api/tools.ts (extension point 8) are offered to the model; still bound by user permission and tenant. Only has an effect when the provider supports tools — the AI providers page marks this per provider after a connection test.',
         },
         default: true,

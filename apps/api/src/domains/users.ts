@@ -1110,7 +1110,7 @@ export const users = new Elysia({ name: 'users', prefix: '/users', tags: ['user'
         set.status = 422;
         return fail(
           'validation_failed',
-          'Domain e-mail pengguna ini tidak bisa menerima surat',
+          'Domain email pengguna ini tidak bisa menerima surat',
           requestId,
           { reason: 'email_undeliverable', email: target.email },
         );
