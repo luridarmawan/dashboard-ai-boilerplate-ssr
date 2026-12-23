@@ -16,5 +16,5 @@
   "hello.widget.title": "Notes",
   "hello.widget.manage": "Kelola notes",
   "hello.public.title": "Hello",
-  "hello.public.lead": "Halaman publik modul Hello, ter-SSR dengan layout publik tema aktif."
+  "hello.public.lead": "Halaman publik modul Hello, dirender di server (SSR) dengan layout publik tema aktif."
 }

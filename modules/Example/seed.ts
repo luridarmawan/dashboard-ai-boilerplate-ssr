@@ -9,7 +9,7 @@ const CATEGORIES = [
   {
     slug: 'single-origin',
     name: 'Single origin',
-    description: 'Satu kebun, satu karakter. Dipanggang terang sampai medium.',
+    description: 'Satu kebun, satu karakter. Disangrai terang sampai medium.',
     sort: 10,
   },
   {

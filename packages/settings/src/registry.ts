@@ -110,7 +110,7 @@ export const CORE_CONFIG: readonly ConfigSectionDef[] = [
       {
         key: 'app.share_image',
         type: 'image',
-        title: { id: 'Gambar share default', en: 'Default share image' },
+        title: { id: 'Gambar bagikan baku', en: 'Default share image' },
         note: {
           id: 'Gambar pratinjau (og:image) saat tautan situs dibagikan ke media sosial — halaman depan dan setiap halaman publik yang tidak punya gambar sendiri. Ideal 1200 × 630 px. Kosongkan untuk memakai /og-image.jpg bawaan.',
           en: 'The preview image (og:image) when a link to the site is shared on social networks — the landing page and every public page without an image of its own. Ideal 1200 × 630 px. Leave empty for the built-in /og-image.jpg.',
@@ -301,7 +301,7 @@ export const CORE_CONFIG: readonly ConfigSectionDef[] = [
         type: 'boolean',
         title: { id: 'Mode pemeliharaan', en: 'Maintenance mode' },
         note: {
-          id: 'Aktif: hanya anggota group Administrator (dan superadmin) yang bisa masuk dan bekerja; pengguna lain melihat halaman pemeliharaan, pengunjung anonim masih bisa membuka halaman publik. Modul membaca nilai ini untuk mematikan fiturnya sendiri. MAINTENANCE_MODE=true di .env menutup seluruh aplikasi, termasuk halaman publik, kecuali halaman masuk.',
+          id: 'Aktif: hanya anggota grup Administrator (dan superadmin) yang bisa masuk dan bekerja; pengguna lain melihat halaman pemeliharaan, pengunjung anonim masih bisa membuka halaman publik. Modul membaca nilai ini untuk mematikan fiturnya sendiri. MAINTENANCE_MODE=true di .env menutup seluruh aplikasi, termasuk halaman publik, kecuali halaman masuk.',
           en: 'On: only members of the Administrator group (and superadmins) can sign in and work; other users see the maintenance page, anonymous visitors can still open public pages. Modules read this value to switch their own features off. MAINTENANCE_MODE=true in .env closes the whole application, public pages included, except the sign-in page.',
         },
         default: false,
@@ -369,7 +369,7 @@ export const CORE_CONFIG: readonly ConfigSectionDef[] = [
       {
         key: 'site.menubar',
         type: 'menu',
-        title: { id: 'Menu bar', en: 'Menu bar' },
+        title: { id: 'Baris menu', en: 'Menu bar' },
         note: {
           id: 'Baris menu di bawah header, dengan submenu bertingkat: masukkan baris dengan 2 spasi untuk menjadikannya submenu item di atasnya. Tautan boleh path situs ini atau URL lengkap (https://…); item tanpa tautan hanya membuka submenunya. Tautan ke halaman modul yang dinonaktifkan disembunyikan otomatis.',
           en: 'A menu row under the header, with nested submenus: indent a line by 2 spaces to make it a submenu of the item above. A link may be a path on this site or a full URL (https://…); an item without a link only opens its submenu. Links to pages of a disabled module are hidden automatically.',
@@ -382,7 +382,7 @@ export const CORE_CONFIG: readonly ConfigSectionDef[] = [
       {
         key: 'site.menubar_visibility',
         type: 'select',
-        title: { id: 'Tampilkan menu bar', en: 'Show the menu bar' },
+        title: { id: 'Tampilkan baris menu', en: 'Show the menu bar' },
         note: {
           id: 'Selalu, atau hanya untuk pengguna yang sudah masuk. Pengunjung anonim tidak melihat baris ini bila dipilih "Hanya setelah masuk".',
           en: 'Always, or only to signed-in users. Anonymous visitors do not see this row when "Only after sign-in" is chosen.',
@@ -1098,7 +1098,7 @@ export const CORE_CONFIG: readonly ConfigSectionDef[] = [
       {
         key: 'mqtt.username',
         type: 'string',
-        title: { id: 'Username', en: 'Username' },
+        title: { id: 'Nama pengguna', en: 'Username' },
         note: { id: 'Kosong = MQTT_USERNAME dari .env.', en: 'Empty = MQTT_USERNAME from .env.' },
         default: null,
         max: 191,
@@ -1107,7 +1107,7 @@ export const CORE_CONFIG: readonly ConfigSectionDef[] = [
       {
         key: 'mqtt.password',
         type: 'secret',
-        title: { id: 'Password', en: 'Password' },
+        title: { id: 'Kata sandi', en: 'Password' },
         note: { id: 'Kosong = MQTT_PASSWORD dari .env.', en: 'Empty = MQTT_PASSWORD from .env.' },
         order: 3,
       },
