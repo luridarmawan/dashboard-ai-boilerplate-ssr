@@ -1,4 +1,5 @@
 <script lang="ts">
+import { jsonLd } from '@core/contracts';
 import { page } from '$app/state';
 import Csrf from '$lib/components/Csrf.svelte';
 import Icon from '$lib/components/Icon.svelte';
@@ -45,7 +46,7 @@ const money = (n: number, cur: string) =>
   }).format(n);
 const desc = $derived(p.summary ?? p.name);
 const ld = $derived(
-  JSON.stringify({
+  jsonLd({
     '@context': 'https://schema.org',
     '@type': 'Product',
     name: p.name,

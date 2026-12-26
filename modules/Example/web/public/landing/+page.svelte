@@ -1,4 +1,5 @@
 <script lang="ts">
+import { jsonLd } from '@core/contracts';
 import { applyAction, enhance } from '$app/forms';
 import Csrf from '$lib/components/Csrf.svelte';
 import Icon from '$lib/components/Icon.svelte';
@@ -26,7 +27,7 @@ const money = (n: number, cur: string) =>
 const title = $derived(`${data.brand} — ${t('example.hero.title')}`);
 const description = $derived(data.tagline ?? t('example.hero.subtitle'));
 const ld = $derived(
-  JSON.stringify({
+  jsonLd({
     '@context': 'https://schema.org',
     '@type': 'Organization',
     name: data.brand,

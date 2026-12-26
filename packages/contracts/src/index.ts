@@ -182,6 +182,7 @@ export {
   WebhookBody,
   WebhookUpdateBody,
 } from './forms.ts';
+export { jsonLd } from './json-ld.ts';
 export {
   CORE_PATH_PREFIXES,
   isPermalinkPath,
