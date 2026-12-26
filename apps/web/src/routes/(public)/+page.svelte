@@ -1,4 +1,5 @@
 <script lang="ts">
+import { jsonLd } from '@core/contracts';
 import { autoSlide } from '$lib/actions/auto-slide';
 import Icon from '$lib/components/Icon.svelte';
 import { Button } from '$lib/components/ui';
@@ -18,7 +19,7 @@ const title = $derived(t('landing.title'));
 const description = $derived(t('landing.meta.description'));
 const siteName = $derived(data.app.name || t('app.name'));
 const ld = $derived(
-  JSON.stringify({
+  jsonLd({
     '@context': 'https://schema.org',
     '@type': 'WebSite',
     name: title,

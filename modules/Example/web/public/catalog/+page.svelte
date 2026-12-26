@@ -1,4 +1,5 @@
 <script lang="ts">
+import { jsonLd } from '@core/contracts';
 import { goto } from '$app/navigation';
 import { navigating } from '$app/state';
 import Csrf from '$lib/components/Csrf.svelte';
@@ -30,7 +31,7 @@ const title = $derived(`${data.brand} — ${t('example.catalog.title')}`);
 const description = $derived(data.tagline ?? t('example.catalog.lead'));
 /** A catalogue is a list of things; say so in structured data (a storefront says Organization). */
 const ld = $derived(
-  JSON.stringify({
+  jsonLd({
     '@context': 'https://schema.org',
     '@type': 'ItemList',
     name: title,

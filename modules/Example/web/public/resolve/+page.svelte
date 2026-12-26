@@ -1,4 +1,5 @@
 <script lang="ts">
+import { jsonLd } from '@core/contracts';
 import Icon from '$lib/components/Icon.svelte';
 import Img from '$lib/components/Img.svelte';
 import { useLocale, useT } from '$lib/i18n';
@@ -45,7 +46,7 @@ const ruleParams = $derived(
 );
 const categoryLd = $derived(
   hit.kind === 'category'
-    ? JSON.stringify({
+    ? jsonLd({
         '@context': 'https://schema.org',
         '@type': 'CollectionPage',
         name: `${hit.category.name} — ${data.brand}`,
