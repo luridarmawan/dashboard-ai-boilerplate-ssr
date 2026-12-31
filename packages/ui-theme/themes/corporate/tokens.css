@@ -7,7 +7,7 @@
 [data-app-theme="corporate"] {
   --radius: 0.25rem;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
   --background: #ffffff;
   --foreground: #0b1f33;
