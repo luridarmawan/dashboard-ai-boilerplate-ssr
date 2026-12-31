@@ -15,7 +15,5 @@
     },
     "public": { "default": "marketing-wide" },
     "auth": { "default": "split-hero" }
-  },
-  "assets": { "logo": "./logo.svg", "favicon": "./favicon.svg" },
-  "preview": "./preview.png"
+  }
 }

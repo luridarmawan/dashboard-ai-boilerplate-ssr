@@ -1,13 +1,13 @@
-/* Tema: corporate — formal, padat, navy.
- * Karakter: radius kecil, warna dingin, layout dashboard bernavigasi atas
- * (bukan sidebar) — inilah tema yang membuktikan bahwa tema bisa mengubah
- * susunan halaman, bukan hanya warnanya.
+/* Theme: corporate — formal, dense, navy.
+ * Character: small radius, cool palette, top-navigation dashboard layout
+ * (instead of a sidebar) — this is the theme that proves a theme can change
+ * page structure, not just colours.
  */
 
 [data-app-theme="corporate"] {
   --radius: 0.25rem;
   --font-sans: "IBM Plex Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, "SFMono-Regular", monospace;
+  --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
   --background: #ffffff;
   --foreground: #0b1f33;
