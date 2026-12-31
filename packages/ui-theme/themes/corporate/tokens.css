@@ -1,7 +1,7 @@
-/* Tema: corporate — formal, padat, navy.
- * Karakter: radius kecil, warna dingin, layout dashboard bernavigasi atas
- * (bukan sidebar) — inilah tema yang membuktikan bahwa tema bisa mengubah
- * susunan halaman, bukan hanya warnanya.
+/* Theme: corporate — formal, dense, navy.
+ * Character: small radius, cool palette, top-navigation dashboard layout
+ * (instead of a sidebar) — this is the theme that proves a theme can change
+ * page structure, not just colours.
  */
 
 [data-app-theme="corporate"] {

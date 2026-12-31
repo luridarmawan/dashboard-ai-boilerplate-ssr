@@ -1,10 +1,10 @@
-/* Tema: contrast — kontras tinggi, aksesibilitas lebih dulu.
- * Karakter: hitam/putih murni, tanpa abu-abu tengah yang meredup,
- * cincin fokus kuning tebal, ikon bergaris tebal (bold-24), tanpa bayangan
- * (batas dinyatakan garis, bukan gradasi) — supaya tetap terbaca pada
- * layar murah, cahaya matahari, dan mode kontras tinggi OS.
+/* Theme: contrast — high contrast, accessibility first.
+ * Character: pure black/white, no dimmed mid-greys, thick focus ring
+ * (navy in light mode, yellow in dark mode), bold stroke icons (bold-24),
+ * no drop shadows (boundaries use lines rather than gradients) — stays
+ * legible on cheap displays, in sunlight, and under OS high-contrast modes.
  *
- * Rasio terendah tema ini 4.54 (light) dan 6.25 (dark) — lihat docs/THEMES.md.
+ * Lowest checked contrast ratio: 7.00 (light) and 7.98 (dark) — see docs/THEMES.md.
  */
 
 [data-app-theme="contrast"] {
@@ -13,9 +13,8 @@
     "Atkinson Hyperlegible", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", monospace;
 
-  /* Tebal cincin fokus dinaikkan; komponen membacanya lewat token, bukan angka literal */
+  /* Thicker focus ring; read by :focus-visible in app.css via --ring-width. */
   --ring-width: 3px;
-  --shadow-elevation: none;
 
   --background: #ffffff;
   --foreground: #000000;
